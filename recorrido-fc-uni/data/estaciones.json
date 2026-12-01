@@ -1,0 +1,62 @@
+{
+  "titulo": "Recorrido virtual · Facultad de Ciencias UNI",
+  "subtitulo": "Conoce la Facultad de Ciencias de la Universidad Nacional de Ingeniería, controlando el recorrido con tu mano.",
+  "intro": "Haz un recorrido en video por cinco lugares de la Facultad. En cada estación llegas caminando y luego puedes mirar alrededor. Navega con los botones o activa la cámara y usa gestos con la mano.",
+  "portada": "img/portada.jpg",
+  "creditos_portada": "Foto referencial de la UNI (material del curso).",
+  "integrantes": [],
+  "_nota_equipo": "Los textos de las estaciones 2, 3 y 5 son provisionales: reemplazarlos por datos reales despues de grabar.",
+  "estaciones": [
+    {
+      "id": 1,
+      "nombre": "Fachada de la Facultad",
+      "corto": "Fachada",
+      "tramo": "video/r0_acceso_fachada.mp4",
+      "panoramica": "video/p1_fachada.mp4",
+      "descripcion": "Aquí comienza el recorrido: desde el acceso hasta la fachada principal de la Facultad de Ciencias.",
+      "datos": [
+        "Cinco escuelas profesionales: Física, Matemática, Química, Ingeniería Física y Ciencia de la Computación.",
+        "Además del pregrado, ofrece programas de maestría y doctorado."
+      ]
+    },
+    {
+      "id": 2,
+      "nombre": "Hall principal",
+      "corto": "Hall",
+      "tramo": "video/r1_fachada_hall.mp4",
+      "panoramica": "video/p2_hall.mp4",
+      "descripcion": "Entramos al hall principal, el punto de ingreso y orientación de la Facultad.",
+      "datos": []
+    },
+    {
+      "id": 3,
+      "nombre": "Pabellón de aulas",
+      "corto": "Aulas",
+      "tramo": "video/r2_hall_aulas.mp4",
+      "panoramica": "video/p3_aulas.mp4",
+      "descripcion": "Pasillos y aulas donde se dictan las clases de las distintas escuelas profesionales.",
+      "datos": []
+    },
+    {
+      "id": 4,
+      "nombre": "Laboratorios",
+      "corto": "Labs",
+      "tramo": "video/r3_aulas_laboratorios.mp4",
+      "panoramica": "video/p4_laboratorios.mp4",
+      "descripcion": "Los laboratorios son los espacios de práctica de la Facultad, donde la teoría se pone a prueba.",
+      "datos": [
+        "La Facultad cuenta con laboratorios de Química y de Ingeniería Física, entre otros.",
+        "Mira con atención los equipos y mesas de trabajo durante la panorámica."
+      ]
+    },
+    {
+      "id": 5,
+      "nombre": "Biblioteca y zonas de estudio",
+      "corto": "Biblioteca",
+      "tramo": "video/r4_laboratorios_biblioteca.mp4",
+      "panoramica": "video/p5_biblioteca.mp4",
+      "descripcion": "Último punto del recorrido: espacios de estudio y consulta. ¡Gracias por visitar la Facultad!",
+      "datos": []
+    }
+  ]
+}

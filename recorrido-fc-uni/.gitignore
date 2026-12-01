@@ -1,0 +1,9 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.streamlit/secrets.toml
+# grabaciones originales (pesadas): NO se suben, solo los comprimidos de static/video
+videos_originales/

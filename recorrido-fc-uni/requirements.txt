@@ -1,0 +1,6 @@
+# Versiones probadas con Python 3.12
+streamlit==1.60.0
+streamlit-webrtc==0.79.1
+mediapipe==0.10.14      # ultima version con la API mp.solutions.hands del curso
+numpy<2                 # mediapipe 0.10.14 no es compatible con numpy 2
+starlette==0.52.1       # Starlette >=1.0 rompe la carga de videos de static/ en Streamlit 1.60

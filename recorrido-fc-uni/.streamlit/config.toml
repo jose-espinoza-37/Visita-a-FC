@@ -1,0 +1,9 @@
+[server]
+# Sirve la carpeta static/ en /app/static (aqui estan los videos del recorrido)
+enableStaticServing = true
+
+[theme]
+primaryColor = "#9b1b30"
+
+[browser]
+gatherUsageStats = false
