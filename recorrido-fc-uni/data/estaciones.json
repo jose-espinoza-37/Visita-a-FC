@@ -3,17 +3,15 @@
   "subtitulo": "Conoce la Facultad de Ciencias de la Universidad Nacional de Ingeniería, controlando el recorrido con tu mano.",
   "intro": "Haz un recorrido en video por cinco lugares de la Facultad. En cada estación llegas caminando y luego puedes mirar alrededor. Navega con los botones o activa la cámara y usa gestos con la mano.",
   "portada": "img/portada.jpg",
-  "creditos_portada": "Foto referencial de la UNI (material del curso).",
-  "integrantes": [],
-  "_nota_equipo": "Los textos de las estaciones 2, 3 y 5 son provisionales: reemplazarlos por datos reales despues de grabar.",
+  "creditos_portada": "Foto referencial de la UNI",
   "estaciones": [
     {
       "id": 1,
-      "nombre": "Fachada de la Facultad",
-      "corto": "Fachada",
-      "tramo": "video/r0_acceso_fachada.mp4",
-      "panoramica": "video/p1_fachada.mp4",
-      "descripcion": "Aquí comienza el recorrido: desde el acceso hasta la fachada principal de la Facultad de Ciencias.",
+      "nombre": "Entrada de la Facultad",
+      "corto": "Entrada",
+      "tramo": "video/r1_acceso_a_facultad.mp4",
+      "panoramica": "video/p1_acceso_a_facultad.mp4",
+      "descripcion": "Comenzamos el recorrido: desde la vista de afuera hasta la entrada principal de la Facultad de Ciencias.",
       "datos": [
         "Cinco escuelas profesionales: Física, Matemática, Química, Ingeniería Física y Ciencia de la Computación.",
         "Además del pregrado, ofrece programas de maestría y doctorado."
@@ -21,42 +19,41 @@
     },
     {
       "id": 2,
-      "nombre": "Hall principal",
-      "corto": "Hall",
-      "tramo": "video/r1_fachada_hall.mp4",
-      "panoramica": "video/p2_hall.mp4",
-      "descripcion": "Entramos al hall principal, el punto de ingreso y orientación de la Facultad.",
-      "datos": []
+      "nombre": "Sala principal",
+      "corto": "Sala",
+      "tramo": "video/r2_sala_de_FC.mp4",
+      "panoramica": "video/p2_sala_de_FC.mp4",
+      "descripcion": "LLegamos a la sala en donde se opera la área administrativa, el punto de ingreso y orientación de la Facultad.",
+      "datos": ["En este piso es donde se encuentra la oficina para hacer reclamos durante la temporada de examenes."]
     },
     {
       "id": 3,
-      "nombre": "Pabellón de aulas",
-      "corto": "Aulas",
-      "tramo": "video/r2_hall_aulas.mp4",
-      "panoramica": "video/p3_aulas.mp4",
-      "descripcion": "Pasillos y aulas donde se dictan las clases de las distintas escuelas profesionales.",
-      "datos": []
+      "nombre": "Pabellón laboratorio",
+      "corto": "Laboratorio",
+      "tramo": "video/r3_laboratorio_fisica.mp4",
+      "panoramica": "video/p3_laboratorio_fisica.mp4",
+      "descripcion": "Pasillo en donde se encuentran especialmente el área de física. También se encontrará el almacen para los experimentos",
+      "datos": ["Ir con credencial universitario para prestamos de materiales de laboratorio."]
     },
     {
       "id": 4,
-      "nombre": "Laboratorios",
-      "corto": "Labs",
-      "tramo": "video/r3_aulas_laboratorios.mp4",
-      "panoramica": "video/p4_laboratorios.mp4",
-      "descripcion": "Los laboratorios son los espacios de práctica de la Facultad, donde la teoría se pone a prueba.",
+      "nombre": "Aulas de Comunidad",
+      "corto": "Comunidad",
+      "tramo": "video/r4_aulas_comunidad.mp4",
+      "panoramica": "video/p4_aulas_comunidad.mp4",
+      "descripcion": "De varias escuales de la facultad se reunen para poder hablar sobre temas de estudio, así como el compartir de enseñanzas.",
       "datos": [
-        "La Facultad cuenta con laboratorios de Química y de Ingeniería Física, entre otros.",
-        "Mira con atención los equipos y mesas de trabajo durante la panorámica."
+        "Hay variedad de comunidades, de matemática, física, astronomia, entre otros."
       ]
     },
     {
       "id": 5,
-      "nombre": "Biblioteca y zonas de estudio",
-      "corto": "Biblioteca",
-      "tramo": "video/r4_laboratorios_biblioteca.mp4",
-      "panoramica": "video/p5_biblioteca.mp4",
-      "descripcion": "Último punto del recorrido: espacios de estudio y consulta. ¡Gracias por visitar la Facultad!",
-      "datos": []
+      "nombre": "Aulas de Matemática",
+      "corto": "Matemática",
+      "tramo": "video/r5_aulas_mate.mp4",
+      "panoramica": "video/p5_aulas_mate.mp4",
+      "descripcion": "Último lugar de nuestro recorrido, Aquí se da las clases de matemáticas, por la cual pasamos todos los de nuestra facultad.",
+      "datos": ["Todos llevamos cálculo, por lo que es obligatorio pasar por estos salones."]
     }
   ]
 }

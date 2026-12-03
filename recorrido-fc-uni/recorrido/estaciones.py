@@ -1,4 +1,3 @@
-"""Carga de las estaciones del recorrido desde data/estaciones.json."""
 from __future__ import annotations
 
 import json
@@ -7,7 +6,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 DIR_STATIC = RAIZ / "static"
-URL_STATIC = "/app/static"          # Streamlit sirve la carpeta static/ en esta ruta
+URL_STATIC = "/app/static"          
 ARCHIVO = RAIZ / "data" / "estaciones.json"
 
 
@@ -16,8 +15,8 @@ class Estacion:
     id: int
     nombre: str
     corto: str
-    tramo: str                       # video del trayecto HASTA esta estacion
-    panoramica: str                  # video parado en la estacion (en bucle)
+    tramo: str                       
+    panoramica: str                
     descripcion: str
     datos: list = field(default_factory=list)
 

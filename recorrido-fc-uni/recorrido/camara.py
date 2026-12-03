@@ -1,8 +1,3 @@
-"""Integracion con streamlit-webrtc: la camara es la del VISITANTE (navegador).
-
-(En la demo del curso se usaba cv2.VideoCapture(0), que abre la camara del
-servidor; al desplegar la app eso no sirve, por eso se usa WebRTC.)
-"""
 from __future__ import annotations
 
 import threading
@@ -17,7 +12,6 @@ from .vision import DetectorGestos
 
 
 class ProcesadorGestos(VideoProcessorBase):
-    """Procesa cada cuadro de la camara y guarda los gestos confirmados en una cola."""
 
     def __init__(self):
         self.detector = DetectorGestos()
@@ -48,7 +42,6 @@ class ProcesadorGestos(VideoProcessorBase):
 
 
 def configuracion_rtc() -> dict:
-    """STUN de Google; si hay secretos [turn] (ver README) se agrega un servidor TURN."""
     servidores = [{"urls": ["stun:stun.l.google.com:19302"]}]
     try:
         turn = st.secrets["turn"]
@@ -61,7 +54,6 @@ def configuracion_rtc() -> dict:
 
 
 def mostrar_camara():
-    """Dibuja el widget de la camara y devuelve su contexto."""
     return webrtc_streamer(
         key="camara_gestos",
         mode=WebRtcMode.SENDRECV,

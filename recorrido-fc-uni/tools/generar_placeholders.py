@@ -1,13 +1,3 @@
-"""Genera videos de RELLENO para probar la app antes de tener las grabaciones reales.
-
-Crea, en static/video/, un tramo (pasillo en perspectiva avanzando) y una
-panoramica (fachada de edificios girando) por cada estacion de data/estaciones.json,
-con los mismos nombres de archivo que luego tendran los videos reales.
-Los videos reales se reemplazan con tools/procesar_videos.py.
-
-Uso:  python tools/generar_placeholders.py            (no pisa los que ya existan)
-      python tools/generar_placeholders.py --forzar   (sobrescribe todo)
-"""
 import argparse
 import math
 import shutil
@@ -37,7 +27,7 @@ def fuente(tam):
 
 
 def texto(frame_bgr, lineas):
-    """Dibuja texto con acentos (cv2.putText no los soporta) usando PIL."""
+
     img = Image.fromarray(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB))
     d = ImageDraw.Draw(img)
     y = 14
@@ -51,7 +41,7 @@ def texto(frame_bgr, lineas):
 
 
 def cuadro_tramo(t, color, rotulos):
-    """Pasillo en perspectiva: las lineas del piso avanzan hacia el espectador."""
+
     r, g, b = color
     img = np.zeros((H, W, 3), np.uint8)
     horizonte = int(H * 0.45)
@@ -69,7 +59,6 @@ def cuadro_tramo(t, color, rotulos):
 
 
 def cuadro_pano(t, color, rotulos):
-    """Edificios de fondo desplazandose lateralmente (giro en el sitio)."""
     r, g, b = color
     img = np.full((H, W, 3), (b // 3 + 40, g // 3 + 40, r // 3 + 40), np.uint8)
     desplaz = int(t * 70)

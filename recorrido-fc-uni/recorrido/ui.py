@@ -1,4 +1,3 @@
-"""Piezas visuales: estilos, ruta del recorrido y guia de gestos."""
 from __future__ import annotations
 
 import streamlit as st
@@ -28,7 +27,6 @@ def inyectar_css():
 
 
 def ruta_html(total: int, actual: int, nombres: list) -> str:
-    """Barra de progreso del recorrido: nodos numerados unidos por lineas."""
     piezas = []
     for n in range(1, total + 1):
         clase = "actual" if n == actual else ("visto" if n < actual else "")

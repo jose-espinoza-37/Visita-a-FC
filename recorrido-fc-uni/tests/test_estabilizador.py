@@ -1,4 +1,3 @@
-"""El estimador de movimiento de camara debe recuperar el temblor inyectado."""
 import importlib.util
 import sys
 from pathlib import Path
@@ -30,7 +29,7 @@ def test_estimar_movimiento_recupera_el_temblor(tmp_path):
     ruta = tmp_path / "t.avi"
     desplaz = _video_con_temblor(ruta)
     mov = pv.estimar_movimiento(str(ruta))
-    # el contenido se mueve al reves que la camara: mov = -(d[i+1] - d[i])
+
     esperado = -np.diff(desplaz, axis=0)
     error = np.abs(mov[:, :2] - esperado)
     assert mov.shape == (len(desplaz) - 1, 3)
@@ -51,7 +50,6 @@ def test_correcciones_llevan_la_trayectoria_a_la_suavizada():
     assert np.allclose(traj + pv.correcciones(mov, 20), pv.suavizar(traj, 20))
 
 
-# --- modo por lotes ----------------------------------------------------------
 import argparse
 import shutil
 
@@ -80,5 +78,5 @@ def test_procesar_carpeta_elige_toma_y_escribe_destino(tmp_path, monkeypatch):
     assert not destinos["P4"].exists()
     cap = cv2.VideoCapture(str(destinos["R2"]))
     ok, cuadro = cap.read()
-    assert ok and cuadro.shape[1] == 320                       # reescalado al ancho pedido
+    assert ok and cuadro.shape[1] == 320                      
     assert round(cap.get(cv2.CAP_PROP_FPS)) == 24

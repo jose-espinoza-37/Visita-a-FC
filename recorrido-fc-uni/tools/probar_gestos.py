@@ -1,11 +1,3 @@
-"""Prueba y calibra los gestos con TU webcam, en una ventana de OpenCV (sin Streamlit).
-
-Muestra la camara con los puntos de la mano, cuantos dedos detecta y cuales
-(P I M A m = pulgar, indice, medio, anular, menique; en mayuscula = levantado).
-Si un dedo se cuenta mal, ajusta FACTOR_DEDO o RATIO_PULGAR en recorrido/gestos.py.
-
-Uso:  python tools/probar_gestos.py [--camara 0]       Salir: Q o ESC
-"""
 import argparse
 import sys
 from pathlib import Path

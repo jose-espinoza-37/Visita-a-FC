@@ -1,4 +1,3 @@
-"""Prueba de humo de la app Streamlit (sin navegador) con AppTest."""
 import pytest
 from streamlit.testing.v1 import AppTest
 

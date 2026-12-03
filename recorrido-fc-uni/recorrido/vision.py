@@ -1,8 +1,3 @@
-"""Deteccion de gestos con MediaPipe Hands sobre un cuadro BGR de OpenCV.
-
-La usan tanto la app web (via streamlit-webrtc) como tools/probar_gestos.py.
-Es la misma tecnica de la Semana 14: MediaPipe Hands + conteo de dedos.
-"""
 from __future__ import annotations
 
 import threading

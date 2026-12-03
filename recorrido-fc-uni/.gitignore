@@ -1,8 +1,11 @@
 venv/
 .venv/
+env/
 __pycache__/
 *.pyc
+*.py[cod]
 .pytest_cache/
+.mypy_cache/
 .DS_Store
 .streamlit/secrets.toml
 # grabaciones originales (pesadas): NO se suben, solo los comprimidos de static/video

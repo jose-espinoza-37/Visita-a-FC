@@ -1,10 +1,9 @@
-"""Valida que data/estaciones.json y los archivos de static/ sean coherentes."""
 from recorrido.estaciones import DIR_STATIC, cargar_tour
 
 
 def test_hay_cinco_estaciones_numeradas():
     tour = cargar_tour()
-    assert len(tour) == 5                      # 1 a 5 dedos
+    assert len(tour) == 5                      
     assert [e.id for e in tour.estaciones] == [1, 2, 3, 4, 5]
 
 

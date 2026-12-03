@@ -1,4 +1,3 @@
-"""Pruebas de la logica de gestos con manos sinteticas (sin camara)."""
 import math
 from collections import namedtuple
 
@@ -32,7 +31,7 @@ def mano_local(pulgar, indice, medio, anular, menique):
 
 
 def a_imagen(pts, angulo_grados=0.0, espejo=False, ancho=640, alto=480):
-    """Rota, espeja y ubica la mano en una imagen; devuelve landmarks normalizados."""
+
     a = math.radians(angulo_grados)
     out = []
     for x, y in pts:
@@ -73,7 +72,7 @@ def test_mano_degenerada_no_falla():
     assert contar_dedos(lm, 640, 480) in range(0, 6)
 
 
-# --- ConfirmadorGestos -------------------------------------------------------
+
 class Reloj:
     def __init__(self):
         self.t = 100.0
@@ -92,7 +91,7 @@ def _confirmador():
 
 def test_confirma_tras_mantener_el_gesto():
     c, r = _confirmador()
-    assert c.actualizar(3) == (None, 0.0)       # empieza a contar
+    assert c.actualizar(3) == (None, 0.0)       
     r.avanzar(0.4)
     ev, prog = c.actualizar(3)
     assert ev is None and 0.4 < prog < 0.6
@@ -104,7 +103,7 @@ def test_no_confirma_si_el_gesto_cambia():
     c, r = _confirmador()
     c.actualizar(2)
     r.avanzar(0.7)
-    assert c.actualizar(3)[0] is None           # cambio: reinicia
+    assert c.actualizar(3)[0] is None          
     r.avanzar(0.7)
     assert c.actualizar(3)[0] is None
 
@@ -122,11 +121,11 @@ def test_espera_entre_eventos():
     c, r = _confirmador()
     c.actualizar(1); r.avanzar(0.9)
     assert c.actualizar(1)[0] == 1
-    # dentro del bloqueo no se acepta otro gesto
+
     r.avanzar(0.1); c.actualizar(2)
     r.avanzar(0.9)
     assert c.actualizar(2)[0] is None
-    # pasado el bloqueo si
+
     r.avanzar(1.5); c.actualizar(2)
     r.avanzar(0.9)
     assert c.actualizar(2)[0] == 2
@@ -136,9 +135,9 @@ def test_puno_sostenido_no_se_repite():
     c, r = _confirmador()
     c.actualizar(0); r.avanzar(0.9)
     assert c.actualizar(0)[0] == 0
-    for _ in range(40):                          # sigue con el puno cerrado 10 s
+    for _ in range(40):                         
         r.avanzar(0.25)
         assert c.actualizar(0)[0] is None
-    c.actualizar(None)                           # baja la mano
+    c.actualizar(None)                          
     c.actualizar(0); r.avanzar(0.9)
-    assert c.actualizar(0)[0] == 0               # ahora si, de nuevo
+    assert c.actualizar(0)[0] == 0              

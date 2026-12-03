@@ -1,7 +1,3 @@
-"""Recorrido virtual de la Facultad de Ciencias (UNI) controlado con gestos.
-
-Ejecutar:  streamlit run app.py
-"""
 import streamlit as st
 
 from recorrido import ui
@@ -13,14 +9,14 @@ ui.inyectar_css()
 
 tour = cargar_tour()
 ss = st.session_state
-ss.setdefault("fase", "inicio")      # "inicio" | "tour"
+ss.setdefault("fase", "inicio")      
 ss.setdefault("estacion", 1)
-ss.setdefault("token", 0)            # cambia al navegar: reinicia el reproductor
+ss.setdefault("token", 0)          
 ss.setdefault("pausado", False)
 ss.setdefault("aviso", None)
 
 
-# ---------------------------------------------------------------- navegacion
+
 def ir_a(n: int):
     ss.fase = "tour"
     ss.estacion = max(1, min(len(tour), int(n)))
@@ -52,10 +48,9 @@ def aplicar_gesto(gesto: int):
         ss.aviso = f"🖐️ {gesto} dedo(s) → {tour.estacion(ss.estacion).nombre}"
 
 
-# ------------------------------------------------------------------- gestos
 @st.fragment(run_every=0.4)
 def sondear_gestos(ctx):
-    """Cada 0,4 s lee los gestos confirmados por el procesador de la cámara."""
+
     procesador = ctx.video_processor
     if procesador is None:
         st.caption("Iniciando cámara…")
@@ -69,7 +64,7 @@ def sondear_gestos(ctx):
 
 
 def panel_gestos():
-    from recorrido.camara import mostrar_camara   # import tardío: carga MediaPipe solo si se usa
+    from recorrido.camara import mostrar_camara   
 
     ctx = mostrar_camara()
     if ctx.state.playing:
@@ -80,7 +75,6 @@ def panel_gestos():
         ui.guia_gestos()
 
 
-# -------------------------------------------------------------------- vistas
 def vista_inicio():
     st.title(tour.titulo)
     st.markdown(f'<p class="sub">{tour.subtitulo}</p>', unsafe_allow_html=True)
@@ -94,20 +88,17 @@ def vista_inicio():
         st.button("▶ Comenzar recorrido", type="primary", width="stretch", on_click=ir_a, args=(1,))
         with st.expander("🖐️ Cómo usar los gestos"):
             ui.guia_gestos()
-        with st.expander("ℹ️ Acerca del proyecto"):
+        with st.expander("Acerca del proyecto"):
             st.markdown(
-                "Proyecto académico hecho con **Python**, **Streamlit**, **MediaPipe Hands** y **OpenCV**. "
                 "La cámara solo se usa para detectar la mano en tu navegador; no se guarda ninguna imagen."
             )
-            if tour.integrantes:
-                st.markdown("**Integrantes:** " + ", ".join(tour.integrantes))
 
 
 def vista_tour():
     n = ss.estacion
     est = tour.estacion(n)
 
-    st.markdown(f"### 🔬 {tour.titulo}")
+    st.markdown(f"###  {tour.titulo}")
     if ss.aviso:
         st.toast(ss.aviso)
         ss.aviso = None
@@ -148,10 +139,10 @@ def vista_tour():
     with col_info:
         st.markdown(ui.ficha_html(est.nombre, est.descripcion, est.datos), unsafe_allow_html=True)
         st.write("")
-        st.toggle("🖐️ Control por gestos (cámara)", key="usar_gestos")
+        st.toggle("Control por gestos (cámara)", key="usar_gestos")
         if ss.get("usar_gestos"):
             panel_gestos()
-        st.button("🏠 Volver al inicio", on_click=al_inicio)
+        st.button("Volver al inicio", on_click=al_inicio)
 
 
 if ss.fase == "inicio":

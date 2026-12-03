@@ -1,27 +1,3 @@
-"""Estabiliza (OpenCV) y comprime (ffmpeg) las grabaciones para la web.
-
-Tecnica de estabilizacion (clasica, con lo visto en el curso: OpenCV):
-  1. Se siguen puntos de la imagen entre cuadros (goodFeaturesToTrack + flujo
-     optico de Lucas-Kanade) y se estima el movimiento de camara de cada cuadro
-     (traslacion + rotacion) con estimateAffinePartial2D.
-  2. Se acumula la trayectoria de la camara y se suaviza con un promedio movil.
-  3. Cada cuadro se corrige con la diferencia (trayectoria suave - real) y se
-     amplia un poco (zoom) para ocultar los bordes negros.
-El resultado se envia directo a ffmpeg: H.264, sin audio, 1280 px de ancho
-maximo, 30 fps y 'faststart' (listo para reproducir en el navegador).
-
-USO
-  # Un archivo:
-  python tools/procesar_videos.py entrada.mp4 salida.mp4
-
-  # Carpeta con las mejores tomas nombradas por codigo (R0..R4 y P1..P5):
-  python tools/procesar_videos.py --carpeta videos_originales
-  -> escribe en static/video/ con los nombres que pide data/estaciones.json.
-  Si hay varias tomas del mismo codigo (R2_toma1.mp4, R2_toma2.mp4), deja una
-  sola o agrega "_mejor" al nombre de la elegida (R2_toma2_mejor.mp4).
-
-Requiere ffmpeg instalado y en el PATH.
-"""
 import argparse
 import re
 import shutil
@@ -39,7 +15,6 @@ from recorrido.estaciones import DIR_STATIC, cargar_tour  # noqa: E402
 EXTENSIONES = {".mp4", ".mov", ".m4v", ".avi", ".mkv"}
 
 
-# ------------------------------------------------------------ estabilizacion
 def suavizar(curva: np.ndarray, radio: int) -> np.ndarray:
     """Promedio movil por columna, con bordes replicados."""
     if radio <= 0:
@@ -51,7 +26,6 @@ def suavizar(curva: np.ndarray, radio: int) -> np.ndarray:
 
 
 def estimar_movimiento(ruta: str, escala: float = 0.5) -> np.ndarray:
-    """Movimiento de camara entre cuadros consecutivos: filas (dx, dy, dangulo) en px del original."""
     cap = cv2.VideoCapture(ruta)
     ok, previo = cap.read()
     if not ok:
@@ -87,7 +61,7 @@ def correcciones(movimientos: np.ndarray, radio: int) -> np.ndarray:
 
 
 def matriz(dx, dy, da, ancho, alto, zoom) -> np.ndarray:
-    """Matriz afin 2x3: correccion (rotacion + traslacion) seguida de zoom centrado."""
+
     c, s = np.cos(da), np.sin(da)
     corr = np.array([[c, -s, dx], [s, c, dy], [0, 0, 1]])
     cx, cy = ancho / 2, alto / 2
@@ -95,7 +69,6 @@ def matriz(dx, dy, da, ancho, alto, zoom) -> np.ndarray:
     return (z @ corr)[:2]
 
 
-# ------------------------------------------------------------------- ffmpeg
 def abrir_ffmpeg(destino: Path, ancho, alto, fps_entrada, args, entrada_pipe: bool):
     filtro = f"scale='min({args.ancho},iw)':-2,fps={args.fps}"
     base = ["ffmpeg", "-y", "-loglevel", "error"]
@@ -147,9 +120,9 @@ def codificar(entrada: Path, destino: Path, args) -> None:
         raise RuntimeError("ffmpeg fallo al codificar el video")
 
 
-# -------------------------------------------------------------------- lotes
+
 def mapa_codigos() -> dict:
-    """{'R0': static/video/r0_...mp4, ..., 'P1': ...} segun data/estaciones.json."""
+
     destinos = {}
     for est in cargar_tour().estaciones:
         destinos[f"R{est.id - 1}"] = DIR_STATIC / est.tramo
